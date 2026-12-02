@@ -38,7 +38,7 @@ if (issue !== null) {
 }
 
 if (existsSync(out)) {
-  rmSync(out, { recursive: true, force: true });
+  for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true });
 }
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
